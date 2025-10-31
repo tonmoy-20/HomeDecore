@@ -4,15 +4,13 @@ import ProductCard from "../Components/ProductCard";
 import useProducts from "../Hooks/useProducts";
 
 const Home = () => {
-  const { products, loading, error } = useProducts()
+  const { products, loading, error } = useProducts();
 
-  
   const featuredProducts = products.slice(0, 6);
- 
 
   return (
     <div>
-      <div className="flex justify-between py-5 items-center">
+      <div className="flex justify-between py-3 items-center p-4 mx-auto">
         <h1 className="text-xl font-semibold">Featured Products </h1>
         <Link className="btn btn-outline" to="/products">
           All Products
