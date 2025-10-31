@@ -9,7 +9,7 @@ const useProducts = (fileName) => {
   const [error, setError] = useState(null);
   useEffect(() => {
     setLoading(true);
-    axios("./furniture.json")
+    axios("../furniture.json")
       .then((data) => setProducts(data.data))
       .catch((err) => setError(err))
       .finally(() => setLoading(false));

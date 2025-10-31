@@ -5,6 +5,7 @@ import Product from "./../Pages/Product";
 import MainLayouts from "../Layouts/MainLayouts";
 import ErrorPage from "../Pages/ErrorPage";
 import Wishlist from "./../Pages/Wishlist";
+import ProductDetails from "../Pages/ProductDetails";
 
 // named export
 export const router = createBrowserRouter([
@@ -26,6 +27,10 @@ export const router = createBrowserRouter([
       {
         path: "/wishlist",
         element: <Wishlist />,
+      },
+      {
+        path: "/product/:id",
+        element: <ProductDetails />,
       },
     ],
   },
