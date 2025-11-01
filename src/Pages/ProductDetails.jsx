@@ -12,6 +12,18 @@ const ProductDetails = () => {
 
   const { name, image, category, price, description } = product || {};
 
+  const handleAdToWishlist = () => {
+    const existingList = JSON.parse(localStorage.getItem("wishlist"));
+    console.log(existingList);
+    let updatedList = [];
+    if (existingList) {
+      updatedList = [...existingList, product];
+    } else {
+      updatedList.push(product);
+    }
+    localStorage.setItem("wishlist", JSON.stringify(updatedList));
+  };
+
   return (
     <div className="card bg-base-100 border-2 border-gray-400 hover:scale-105 transition ease-in-out shadow-sm py-6 ">
       <figure className=" h-85 overflow-hidden">
@@ -24,7 +36,10 @@ const ProductDetails = () => {
         <p>Price : ${price}</p>
 
         <div className="card-actions justify-end">
-          <button className="btn btn-outline cursor-pointer hover:text-lg">
+          <button
+            onClick={handleAdToWishlist}
+            className="btn btn-outline cursor-pointer hover:text-lg"
+          >
             Add to Wishlist
           </button>
         </div>
